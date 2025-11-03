@@ -1,0 +1,43 @@
+﻿@model List<SupplierDTO>
+@{
+    ViewData["Title"] = "Tedarikçiler";
+    Layout = "~/Areas/Dashboard/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="row">
+    <div class="card">
+        <div class="card-header ">
+            <div class="d-flex justify-content-between">
+                <h5 class="card-title">Supplier List</h5>
+                <a asp-action="Create" asp-controller="Supplier" class="btn btn-primary">Add Supplier</a>
+           </div>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Company Name</th>
+                        <th>Contact Name</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var supplier in Model)
+                    {
+                        <tr>
+                            <td>@supplier.SupplierId</td>
+                            <td>@supplier.CompanyName</td>
+                            <td>@supplier.ContactName</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@supplier.SupplierId" class="btn btn-info btn-sm">Details</a>
+                                <a asp-action="Edit" asp-route-id="@supplier.SupplierId" class="btn btn-warning btn-sm">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@supplier.SupplierId" class="btn btn-danger btn-sm">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+﻿@model List<BLL.DTOs.ProductDTOs.ProductDTO>
+
+@{
+    ViewData["Title"] = "Product List";
+}
+
+<h2 class="mb-4">Product List</h2>
+
+<div class="row">
+    @foreach (var product in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                @if (!string.IsNullOrEmpty(product.ImagePath))
+                {
+                    <img src="@product.ImagePath" class="card-img-top" alt="@product.ProductName" style="height:200px;object-fit:cover;">
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@product.ProductName</h5>
+                    <p class="card-text">
+                        <strong>Unit Price:</strong> @product.UnitPrice.ToString("C") <br />
+                        <strong>Units In Stock:</strong> @product.UnitsInStock <br />
+                        <strong>Category ID:</strong> @product.CategoryId <br />
+                        <strong>Supplier ID:</strong> @product.SupplierId <br />
+                        @if (!string.IsNullOrEmpty(product.Description))
+                        {
+                            <strong>Description:</strong> @product.Description
+                        }
+                    </p>
+                    <a asp-controller="Cart" asp-action="AddToCard" asp-route-id="@product.ID" class="btn btn-primary w-100">Add to Cart</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

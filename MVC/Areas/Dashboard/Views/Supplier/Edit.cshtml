@@ -1,0 +1,49 @@
+﻿@model UpdateSupplierDTO
+@{
+    ViewData["Title"] = "Edit Supplier";
+    Layout = "~/Areas/Dashboard/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="row">
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title">Edit Supplier</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" asp-controller="Supplier" method="post">
+                <input type="hidden" asp-for="SupplierId" />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="CompanyName" class="form-label"></label>
+                    <input asp-for="CompanyName" class="form-control" />
+                    <span asp-validation-for="CompanyName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ContactName" class="form-label"></label>
+                    <input asp-for="ContactName" class="form-control" />
+                    <span asp-validation-for="ContactName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Address" class="form-label"></label>
+                    <input asp-for="Address" class="form-control" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="IsActive" class="form-label"></label>
+                    <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+                    <span asp-validation-for="IsActive" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-success">Update</button>
+                <a asp-action="Index" asp-controller="Supplier" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
